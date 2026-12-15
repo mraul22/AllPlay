@@ -1,14 +1,55 @@
 # AllPlay
 
-<div align="left"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></div>
+CarPlay receiver (wireless + wired), growing into a multi-protocol mirroring core: CarPlay implemented, wired Android Auto in progress, CarLife/HiCar interfaces reserved · GPL-3.0
 
-[![CI](https://github.com/UnmetDecade/AllPlay/actions/workflows/ci.yml/badge.svg)](https://github.com/UnmetDecade/AllPlay/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/UnmetDecade/AllPlay/actions/workflows/codeql.yml/badge.svg)](https://github.com/UnmetDecade/AllPlay/actions/workflows/codeql.yml)
-[![Docs](https://img.shields.io/badge/docs-landing%20page-blue)](https://unmetdecade.github.io/AllPlay/)
-![License](https://img.shields.io/badge/license-GPL--3.0-blue)
-![Language](https://img.shields.io/badge/C%2B%2B-17-blue)
-![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20HarmonyOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
-![Release](https://img.shields.io/badge/release-v1.1-informational)
+[![CI](https://github.com/UnmetDecade/AllPlay/actions/workflows/ci.yml/badge.svg)](https://github.com/UnmetDecade/AllPlay/actions/workflows/ci.yml) [![CodeQL](https://github.com/UnmetDecade/AllPlay/actions/workflows/codeql.yml/badge.svg)](https://github.com/UnmetDecade/AllPlay/actions/workflows/codeql.yml) [![Docs](https://img.shields.io/badge/docs-landing%20page-blue)](https://unmetdecade.github.io/AllPlay/) ![License](https://img.shields.io/badge/license-GPL--3.0-blue) ![Language](https://img.shields.io/badge/C%2B%2B-17-blue) ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20HarmonyOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-lightgrey) ![Release](https://img.shields.io/badge/release-v1.1-informational)
+
+## Table of contents
+
+- [1. Scope](#1-scope)
+- [Implemented and exercised on hardware](#implemented-and-exercised-on-hardware)
+- [Implemented but not hardware-validated](#implemented-but-not-hardware-validated)
+- [Interfaces only / not implemented](#interfaces-only--not-implemented)
+- [Not claimed](#not-claimed)
+- [2. Capability matrix](#2-capability-matrix)
+- [Protocol and transport](#protocol-and-transport)
+- [Media and input](#media-and-input)
+- [3. Build](#3-build)
+- [Toolchain](#toolchain)
+- [Desktop (Linux / macOS)](#desktop-linux--macos)
+- [Android](#android)
+- [HarmonyOS](#harmonyos)
+- [4. Run](#4-run)
+- [Three modes](#three-modes)
+- [CLI reference](#cli-reference)
+- [Environment](#environment)
+- [Wired prerequisites (Linux — all three required)](#wired-prerequisites-linux--all-three-required)
+- [5. Wire protocol](#5-wire-protocol)
+- [5.1 Wireless CarPlay](#51-wireless-carplay)
+- [5.2 Wired CarPlay](#52-wired-carplay)
+- [5.3 Cryptographic suite](#53-cryptographic-suite)
+- [5.4 Wired Android Auto (protocol complete, no hardware run)](#54-wired-android-auto-protocol-complete-no-hardware-run)
+- [6. Architecture and contracts](#6-architecture-and-contracts)
+- [6.1 Layering rules](#61-layering-rules)
+- [6.2 Core modules](#62-core-modules)
+- [6.3 Threading model](#63-threading-model)
+- [6.4 Output contracts](#64-output-contracts)
+- [6.5 Backend lifecycle](#65-backend-lifecycle)
+- [7. Verification](#7-verification)
+- [7.1 Test tiers](#71-test-tiers)
+- [7.2 Hardware acceptance record](#72-hardware-acceptance-record)
+- [7.3 No-hardware end-to-end](#73-no-hardware-end-to-end)
+- [7.4 Milestones](#74-milestones)
+- [7.5 Explicit gaps](#75-explicit-gaps)
+- [8. Failure semantics and robustness](#8-failure-semantics-and-robustness)
+- [9. Known limitations and operational traps](#9-known-limitations-and-operational-traps)
+- [10. Repository layout](#10-repository-layout)
+- [11. Dependencies, licensing, attribution](#11-dependencies-licensing-attribution)
+- [12. Project and community](#12-project-and-community)
+
+---
+
+<div align="left"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></div>
 
 **AllPlay is a head-unit-side CarPlay receiver written in C++17.** It implements the real
 protocol stack end to end — AirPlay RTSP, iAP2, MFi-SAP, USB lockdown/TLS, and AAP —
@@ -606,3 +647,11 @@ CI runs on every pull request: `core` (with coverage), `host`, and `docs`. Pushi
 tag runs the `release` job, which attaches a source archive and `SHA256SUMS` to the GitHub
 release. `main` is protected by a ruleset — changes land through pull requests with the
 required checks green.
+
+## Contributing
+
+Open an issue before a large change.
+
+## License
+
+`GPL-3.0` — see [LICENSE](LICENSE), which is the original licence and has not been modified.

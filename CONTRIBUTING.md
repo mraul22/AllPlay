@@ -95,3 +95,7 @@ Chinese documentation is maintained as `.zh-CN.md` counterparts.
 Releases are cut from `main` by tagging; see `CHANGELOG.md` for the version history. A
 `v*` tag runs the release job, which attaches a source archive and `SHA256SUMS` to the
 GitHub release.
+
+## Maintainer
+
+This repository is maintained by [@mraul22](https://github.com/mraul22).
